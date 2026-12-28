@@ -1,0 +1,109 @@
+@import "./fonts.css";
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #6b1523;
+  --color-deep: #4a0a0c;
+  --color-cream: #f8f8f2;
+  --color-ink: #0b0b0b;
+  --color-gold: #d4af37;
+  --color-rule: #0b0b0b26;
+
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --animate-shake: shake 360ms ease-in-out;
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(9px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(4px); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    font-synthesis: none;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  @supports (overflow-x: clip) {
+    html { overflow-x: clip; }
+  }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  @supports (overflow-x: clip) {
+    body { overflow-x: clip; }
+  }
+
+  /* House rule: no italics anywhere. */
+  *, *::before, *::after { font-style: normal !important; }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  img, video { display: block; max-width: 100%; }
+
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--color-burgundy);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  ::selection { background: var(--color-burgundy); color: var(--color-cream); }
+}
+
+@layer utilities {
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .h-screen-d { height: 100vh; height: 100svh; }
+  .min-h-screen-d { min-height: 100vh; min-height: 100svh; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-callout {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
