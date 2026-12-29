@@ -195,6 +195,24 @@ export const content = {
         posterAlt: "Excel smiling at the camera",
         title: "Message from Excel",
       },
+      {
+        src: "/videos/Message fro zoe.mp4",
+        poster: "/photos/clips/message-from-zoe.webp",
+        posterAlt: "Zoe smiling at the camera in a black top",
+        title: "Message from Zoe",
+      },
+      {
+        src: "/videos/Modupe.mp4",
+        poster: "/photos/clips/message-from-modupe.webp",
+        posterAlt: "Modupe smiling at the camera in a green patterned top",
+        title: "Message from Modupe",
+      },
+      {
+        src: "/videos/Nifemi.mov",
+        poster: "/photos/clips/message-from-nifemi.webp",
+        posterAlt: "Nifemi waving and smiling at the camera in a red and pink striped top",
+        title: "Message from Nifemi",
+      },
     ] as Clip[],
   },
 

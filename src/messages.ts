@@ -75,4 +75,12 @@ I'm grateful to have met and have you in my corner. May life be as sweet to you 
 
 Happy birthday, girl! I Love you and you know that!!❤❤❤❤`,
   },
+  {
+    name: "Anita",
+    photo: null,
+    voiceNote: null,
+    message: `Happy Birthday, Wanda ❤️
+My big sister, I know we fight and argue a lot but even with that you still love me and show care towards me. Thank you for being the kind of sister anyone would be lucky to have. You’ve been a friend, a confidant, and a blessing to me in more ways than you know. I’m so proud of the woman you’re becoming. I pray this new year brings you peace, good health, endless joy, and everything you’ve been quietly praying for. You deserve it all and more because you've been a really good big sister to me. You have your flaws tho but there's no perfect human on this earth.
+Happy Birthday Wanda. Enjoy your day, you’ve earned it. I love you so very much ❤️`,
+  },
 ];
