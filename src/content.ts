@@ -68,7 +68,7 @@ export const content = {
   },
 
   cover: {
-    image: "/photos/cover.webp",
+    image: "/photos/cover.jpg",
     imageAlt: "Odunayo as a little girl, with beaded braids, resting her chin on her hand",
     /** Which part of the photo stays in view when the screen crops it: "horizontal vertical". */
     imageFocus: "45% 38%",
