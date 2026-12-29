@@ -175,6 +175,12 @@ export const content = {
         caption: "Obsessed babe",
         focus: "50% 48%",
       },
+      {
+        src: "/photos/gallery/my-babyy.webp",
+        alt: "Odunayo smiling on a video call",
+        caption: "My babyy",
+        focus: "50% 52%",
+      },
     ] as Photo[],
   },
 
