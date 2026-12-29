@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Gift, Heart, Images, Lock, Mail, Music, SquarePlay, type LucideIcon } from "lucide-react";
+import { Gift, Images, Shuffle, Lock, Mail, Music, SquarePlay, type LucideIcon } from "lucide-react";
 import { content } from "../content";
 import { useProgress } from "../lib/progress";
 import { scrollToSection } from "../lib/scroll";
@@ -10,7 +10,7 @@ export const NAV_ITEMS: { id: string; label: string; icon: LucideIcon; covers?: 
   { id: "gallery", label: content.nav.gallery, icon: Images },
   { id: "friends", label: content.nav.friends, icon: Mail },
   { id: "playlist", label: content.nav.playlist, icon: Music },
-  { id: "reasons", label: content.nav.reasons, icon: Heart },
+  { id: "random", label: content.nav.random, icon: Shuffle },
   { id: "surprise", label: content.nav.surprise, icon: Gift },
 ];
 

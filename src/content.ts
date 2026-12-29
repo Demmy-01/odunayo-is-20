@@ -5,7 +5,7 @@
  * - File paths point into /public. "/photos/cover.webp" means the file public/photos/cover.webp.
  * - Photos should be WebP. Long edge around 1280px for gallery photos keeps them sharp and light.
  *   Put a .jpg with the same name next to each .webp and older iPhones that cannot show WebP use that instead.
- * - To add or remove gallery photos, clips, songs or reasons, add or delete items
+ * - To add or remove gallery photos, clips, songs or random videos, add or delete items
  *   in the lists below. Every list can be any length.
  * - Optional intro lines: set them to "" to hide them.
  * - Avoid em dashes in your copy to keep the house style.
@@ -32,6 +32,15 @@ export interface Clip {
   poster: string;
   posterAlt: string;
   title: string;
+}
+
+export interface RandomVideo {
+  /** Path to the video, for example "/videos/random-01.mp4". MP4 (H.264) plays on every phone. */
+  src: string;
+  /** Optional. Leave "" and the card shows the video's first frame. */
+  poster: string;
+  /** Optional. Leave "" to show no caption on the card. */
+  caption: string;
 }
 
 export interface Song {
@@ -186,7 +195,7 @@ export const content = {
   friends: {
     kicker: "Letters",
     title: "Words from your friends",
-    intro: "[OPTIONAL INTRO LINE FOR YOUR FRIENDS' MESSAGES]",
+    intro: "",
     readMoreLabel: "Read more",
     playLabel: "Play voice note",
     pauseLabel: "Pause voice note",
@@ -208,18 +217,20 @@ export const content = {
     ] as Song[],
   },
 
-  reasons: {
-    kicker: "Reasons",
-    title: "Reasons I love you",
-    intro: "[OPTIONAL INTRO LINE FOR THE REASONS]",
+  randomVideos: {
+    kicker: "Videos",
+    title: "Random videos",
+    intro: "",
     swipeHint: "Swipe or use the arrows",
     restartLabel: "Start again",
+    playLabel: "Play",
+    pauseLabel: "Pause",
+    /** A deck of video cards she swipes through. Any number of items works. */
     items: [
-      "[REASON 1]", "[REASON 2]", "[REASON 3]", "[REASON 4]", "[REASON 5]",
-      "[REASON 6]", "[REASON 7]", "[REASON 8]", "[REASON 9]", "[REASON 10]",
-      "[REASON 11]", "[REASON 12]", "[REASON 13]", "[REASON 14]", "[REASON 15]",
-      "[REASON 16]", "[REASON 17]", "[REASON 18]", "[REASON 19]", "[REASON 20]",
-    ],
+      { src: "/videos/random-01.mp4", poster: "", caption: "" },
+      { src: "/videos/random-02.mp4", poster: "", caption: "" },
+      { src: "/videos/random-03.mp4", poster: "", caption: "" },
+    ] as RandomVideo[],
   },
 
   surprise: {
@@ -254,7 +265,7 @@ export const content = {
     gallery: "Photos",
     friends: "Friends",
     playlist: "Songs",
-    reasons: "Reasons",
+    random: "Random",
     surprise: "Surprise",
   },
 };

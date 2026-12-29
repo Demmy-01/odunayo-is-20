@@ -12,7 +12,7 @@ import { Gallery } from "./components/Gallery";
 import { Clips } from "./components/Clips";
 import { Friends } from "./components/Friends";
 import { Playlist } from "./components/Playlist";
-import { Reasons } from "./components/Reasons";
+import { RandomVideos } from "./components/RandomVideos";
 import { Surprise } from "./components/Surprise";
 
 function Magazine() {
@@ -69,7 +69,7 @@ function Magazine() {
         <Clips page={next()} />
         <Friends page={next()} />
         <Playlist page={next()} />
-        <Reasons page={next()} />
+        <RandomVideos page={next()} />
         <Surprise page={next()} />
         <footer className="border-t border-rule bg-cream px-5 py-10 text-center">
           <p className="label whitespace-pre text-ink/70">
