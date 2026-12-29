@@ -231,6 +231,10 @@ export const content = {
     restartLabel: "Start again",
     playLabel: "Play",
     pauseLabel: "Pause",
+    soundOnLabel: "Turn sound on",
+    soundOffLabel: "Turn sound off",
+    /** Shown when a phone (usually an iPhone) only lets the videos start silently. */
+    tapForSoundLabel: "Tap for sound",
     /**
      * A deck of video cards she swipes through, in this order. Any number of items works.
      * The files live in public/videos/random. (The duplicate "...E83A(1).mov" is left out.)
