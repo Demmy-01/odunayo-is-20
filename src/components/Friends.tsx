@@ -4,6 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-re
 import { content } from "../content";
 import type { FriendMessage } from "../messages";
 import { useDialog } from "../lib/useDialog";
+import { Picture } from "./Img";
 import { SectionHeader } from "./SectionHeader";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -117,12 +118,12 @@ function Reader({
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <article className="mx-auto max-w-[720px] px-5 pt-8 pb-16">
           {hasPhoto && friend.photo && (
-            <img
+            <Picture
               src={friend.photo}
-              alt={friend.name}
+              alt={`Wanda and ${friend.name}`}
               onError={markFailed}
               decoding="async"
-              className="mb-8 aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
+              className="mb-8 aspect-square w-full max-w-[440px] object-cover object-[50%_25%]"
             />
           )}
           <div className="flex items-end justify-between gap-4 border-b border-ink pb-5">
@@ -217,14 +218,14 @@ function FriendSpread({
     return (
       <div className="grid gap-8 md:grid-cols-12 md:items-end md:gap-10">
         <div className="md:col-span-5">
-          <img
+          <Picture
             src={friend.photo}
-            alt={friend.name}
+            alt={`Wanda and ${friend.name}`}
             loading="lazy"
             decoding="async"
             draggable={false}
             onError={markFailed}
-            className="aspect-[4/5] w-full bg-burgundy object-cover"
+            className="aspect-[4/5] w-full bg-burgundy object-cover object-[50%_30%]"
           />
         </div>
         <div className="md:col-span-7">

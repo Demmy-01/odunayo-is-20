@@ -88,7 +88,7 @@ export function Clips({ page }: { page: number }) {
         <ul
           ref={rowRef}
           className="no-scrollbar flex snap-x snap-mandatory items-start gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 sm:scroll-px-10 sm:gap-6 sm:px-10"
-          aria-label={`${c.items.length} clips. Scroll sideways for more.`}
+          aria-label={c.items.length > 1 ? `${c.items.length} clips. Scroll sideways for more.` : "Clips"}
         >
           {c.items.map((clip, i) => {
             const wide = i % 2 === 1;
@@ -126,6 +126,7 @@ export function Clips({ page }: { page: number }) {
           <li aria-hidden="true" className="w-1 shrink-0" />
         </ul>
 
+        {c.items.length > 1 && (
         <div className="mt-6 flex justify-end gap-2 px-5 sm:px-10">
           <button
             type="button"
@@ -144,6 +145,7 @@ export function Clips({ page }: { page: number }) {
             <ChevronRight aria-hidden="true" size={22} strokeWidth={1.5} />
           </button>
         </div>
+        )}
       </div>
 
       <AnimatePresence>

@@ -6,7 +6,7 @@ import { Lightbox } from "./Lightbox";
 import { SectionHeader } from "./SectionHeader";
 
 /**
- * The automatic layout repeats every ten photos and is built for portrait (phone) photos.
+ * The automatic layout repeats every twelve photos and is built for portrait (phone) photos.
  * Each slot has a phone layout (6 columns) and a desktop spread (12 columns) planned so rows
  * pair up without big gaps. For a landscape photo, set shape: "wide" on it in content.ts.
  */
@@ -21,6 +21,8 @@ const PATTERN: { box: string; ratio: string }[] = [
   { box: "col-span-3 md:col-span-5 md:col-start-1", ratio: "aspect-[3/4]" },
   { box: "col-span-3 mt-16 md:col-span-5 md:col-start-8 md:mt-24", ratio: "aspect-[3/4]" },
   { box: "col-span-6 md:col-span-7 md:col-start-6", ratio: "aspect-[4/5]" },
+  { box: "col-span-3 md:col-span-5 md:col-start-1", ratio: "aspect-[3/4]" },
+  { box: "col-span-3 mt-16 md:col-span-5 md:col-start-8 md:mt-24", ratio: "aspect-[3/4]" },
 ];
 
 /** Used when a photo sets its own shape in content.ts. */

@@ -142,6 +142,18 @@ export const content = {
         alt: "Odunayo posing on a path outside a row of rooms",
         caption: "Fraaa mood",
       },
+      {
+        src: "/photos/gallery/wanda-and-elizabeth.webp",
+        alt: "Wanda and Elizabeth in a selfie",
+        caption: "Wanda and Elizabeth",
+        focus: "35% 50%",
+      },
+      {
+        src: "/photos/gallery/wanda-and-nifemi.webp",
+        alt: "Wanda and Nifemi pulling faces in a selfie",
+        caption: "Wanda and Nifemi",
+        focus: "50% 40%",
+      },
     ] as Photo[],
   },
 
@@ -150,10 +162,12 @@ export const content = {
     title: "Videos",
     intro: "[OPTIONAL INTRO LINE FOR THE CLIPS]",
     items: [
-      { src: "/videos/clip-01.mp4", poster: "/photos/clip-01-poster.webp", posterAlt: "[ALT TEXT CLIP 1]", title: "[CLIP TITLE 1]" },
-      { src: "/videos/clip-02.mp4", poster: "/photos/clip-02-poster.webp", posterAlt: "[ALT TEXT CLIP 2]", title: "[CLIP TITLE 2]" },
-      { src: "/videos/clip-03.mp4", poster: "/photos/clip-03-poster.webp", posterAlt: "[ALT TEXT CLIP 3]", title: "[CLIP TITLE 3]" },
-      { src: "/videos/clip-04.mp4", poster: "/photos/clip-04-poster.webp", posterAlt: "[ALT TEXT CLIP 4]", title: "[CLIP TITLE 4]" },
+      {
+        src: "/videos/Message from excel.mp4",
+        poster: "/photos/clips/message-from-excel.webp",
+        posterAlt: "Excel smiling at the camera",
+        title: "Message from Excel",
+      },
     ] as Clip[],
   },
 
