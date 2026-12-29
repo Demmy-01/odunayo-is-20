@@ -10,7 +10,6 @@ import { Cover } from "./components/Cover";
 import { FeatureVideo } from "./components/FeatureVideo";
 import { Gallery } from "./components/Gallery";
 import { Clips } from "./components/Clips";
-import { VoiceNotes } from "./components/VoiceNotes";
 import { Friends } from "./components/Friends";
 import { Playlist } from "./components/Playlist";
 import { Reasons } from "./components/Reasons";
@@ -68,14 +67,13 @@ function Magazine() {
         <FeatureVideo page={next()} />
         <Gallery page={next()} />
         <Clips page={next()} />
-        <VoiceNotes page={next()} />
         <Friends page={next()} />
         <Playlist page={next()} />
         <Reasons page={next()} />
         <Surprise page={next()} />
         <footer className="border-t border-rule bg-cream px-5 py-10 text-center">
-          <p className="label text-ink/70">
-            {content.site.magazineName} &nbsp; {content.site.dateLine}
+          <p className="label whitespace-pre text-ink/70">
+            {[content.site.magazineName, content.site.dateLine].filter(Boolean).join("   ")}
           </p>
         </footer>
       </main>

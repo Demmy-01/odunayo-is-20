@@ -9,7 +9,11 @@ interface Props extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt">
   tone?: "light" | "dark";
 }
 
-/** Lazy, async-decoded image that falls back to a flat labelled block if the file is missing. */
+/**
+ * Lazy, async-decoded image that falls back to a flat labelled block if the file is missing.
+ * For a .webp path, phones that cannot show WebP (iOS 13 and older) get the .jpg file with the
+ * same name instead, if there is one.
+ */
 export function Img({ src, alt, placeholder, tone = "light", className = "", loading = "lazy", ...rest }: Props) {
   const [failed, setFailed] = useState(!src);
 
@@ -30,9 +34,9 @@ export function Img({ src, alt, placeholder, tone = "light", className = "", loa
     );
   }
 
-  return (
+  const img = (fallbackSrc: string) => (
     <img
-      src={src}
+      src={fallbackSrc}
       alt={alt}
       loading={loading}
       decoding="async"
@@ -42,4 +46,14 @@ export function Img({ src, alt, placeholder, tone = "light", className = "", loa
       {...rest}
     />
   );
+
+  if (/\.webp$/i.test(src)) {
+    return (
+      <picture className="contents">
+        <source srcSet={src} type="image/webp" />
+        {img(src.replace(/\.webp$/i, ".jpg"))}
+      </picture>
+    );
+  }
+  return img(src);
 }

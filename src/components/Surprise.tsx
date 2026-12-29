@@ -16,7 +16,6 @@ function LockedPanel() {
   const { progress, update } = useProgress();
   const steps = [
     { done: progress.videoPlayed, label: s.stepVideo, target: "video" },
-    { done: progress.voicesPlayed.length > 0, label: s.stepVoice, target: "voices" },
   ];
   const doneCount = steps.filter((x) => x.done).length;
 

@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Gift, Heart, Images, Lock, Mail, Mic, Music, SquarePlay, type LucideIcon } from "lucide-react";
+import { Gift, Heart, Images, Lock, Mail, Music, SquarePlay, type LucideIcon } from "lucide-react";
 import { content } from "../content";
 import { useProgress } from "../lib/progress";
 import { scrollToSection } from "../lib/scroll";
@@ -8,7 +8,6 @@ import { scrollToSection } from "../lib/scroll";
 export const NAV_ITEMS: { id: string; label: string; icon: LucideIcon; covers?: string[] }[] = [
   { id: "video", label: content.nav.video, icon: SquarePlay, covers: ["clips"] },
   { id: "gallery", label: content.nav.gallery, icon: Images },
-  { id: "voices", label: content.nav.voices, icon: Mic },
   { id: "friends", label: content.nav.friends, icon: Mail },
   { id: "playlist", label: content.nav.playlist, icon: Music },
   { id: "reasons", label: content.nav.reasons, icon: Heart },
@@ -27,7 +26,7 @@ export function BottomNav({ active }: { active: string | null }) {
       exit={{ y: "100%" }}
       transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
     >
-      <ul className="mx-auto grid max-w-[640px] grid-cols-7">
+      <ul className="mx-auto grid max-w-[640px] grid-cols-6">
         {NAV_ITEMS.map(({ id, label, icon: Icon, covers }) => {
           const isActive = active === id || (!!active && !!covers?.includes(active));
           const ShownIcon = id === "surprise" && !surpriseReady ? Lock : Icon;

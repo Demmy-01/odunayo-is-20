@@ -3,8 +3,9 @@
  *
  * - Anything in [SQUARE BRACKETS] is a placeholder. Replace it with your own words.
  * - File paths point into /public. "/photos/cover.webp" means the file public/photos/cover.webp.
- * - Photos should be WebP. Long edge around 1600px for gallery photos keeps them sharp and light.
- * - To add or remove gallery photos, clips, voice notes, songs or reasons, add or delete items
+ * - Photos should be WebP. Long edge around 1280px for gallery photos keeps them sharp and light.
+ *   Put a .jpg with the same name next to each .webp and older iPhones that cannot show WebP use that instead.
+ * - To add or remove gallery photos, clips, songs or reasons, add or delete items
  *   in the lists below. Every list can be any length.
  * - Optional intro lines: set them to "" to hide them.
  * - Avoid em dashes in your copy to keep the house style.
@@ -22,6 +23,8 @@ export interface Photo {
   caption: string;
   /** Optional. How large the photo sits in the gallery layout. Leave out for the automatic pattern. */
   shape?: PhotoShape;
+  /** Optional. Which part of the photo stays in view when its frame crops it: "horizontal vertical", e.g. "50% 15%" keeps the top. */
+  focus?: string;
 }
 
 export interface Clip {
@@ -29,13 +32,6 @@ export interface Clip {
   poster: string;
   posterAlt: string;
   title: string;
-}
-
-export interface VoiceNote {
-  name: string;
-  photo: string;
-  photoAlt: string;
-  src: string;
 }
 
 export interface Song {
@@ -51,8 +47,8 @@ export const content = {
     /** Shown in the browser tab. */
     tabTitle: "For Odunayo",
     herName: "Odunayo",
-    /** The name of the printed magazine you made. Appears in the running header of every section. */
-    magazineName: "[MAGAZINE NAME]",
+    /** Optional. The name of the printed magazine. Leave "" to hide it; fill it in to show it at the top of every section. */
+    magazineName: "",
     dateLine: "31 December 2026",
     yourName: "[YOUR NAME]",
   },
@@ -92,17 +88,60 @@ export const content = {
   gallery: {
     kicker: "Photographs",
     title: "Photo gallery",
-    intro: "[OPTIONAL INTRO LINE FOR THE GALLERY]",
+    intro: "",
     photos: [
-      { src: "/photos/photo-01.webp", alt: "[ALT TEXT 1]", caption: "[CAPTION 1]" },
-      { src: "/photos/photo-02.webp", alt: "[ALT TEXT 2]", caption: "[CAPTION 2]" },
-      { src: "/photos/photo-03.webp", alt: "[ALT TEXT 3]", caption: "[CAPTION 3]" },
-      { src: "/photos/photo-04.webp", alt: "[ALT TEXT 4]", caption: "[CAPTION 4]" },
-      { src: "/photos/photo-05.webp", alt: "[ALT TEXT 5]", caption: "[CAPTION 5]" },
-      { src: "/photos/photo-06.webp", alt: "[ALT TEXT 6]", caption: "[CAPTION 6]" },
-      { src: "/photos/photo-07.webp", alt: "[ALT TEXT 7]", caption: "[CAPTION 7]" },
-      { src: "/photos/photo-08.webp", alt: "[ALT TEXT 8]", caption: "[CAPTION 8]" },
-      { src: "/photos/photo-09.webp", alt: "[ALT TEXT 9]", caption: "[CAPTION 9]" },
+      {
+        src: "/photos/gallery/grad.webp",
+        alt: "Odunayo in a brown suit, leaning on large white letters spelling GRAD",
+        caption: "Grad",
+      },
+      {
+        src: "/photos/gallery/wanda-and-daniella.webp",
+        alt: "Wanda and Daniella hugging",
+        caption: "Wanda and Daniella",
+        focus: "50% 20%",
+      },
+      {
+        src: "/photos/gallery/wanda-and-precious.webp",
+        alt: "Wanda and Precious hugging at the top of a staircase",
+        caption: "Wanda and Precious",
+      },
+      {
+        src: "/photos/gallery/odunayo-traditional.webp",
+        alt: "Odunayo in a red top, a striped wrapper and a gele, standing on a paved road",
+        caption: "Wandaa",
+        focus: "50% 12%",
+      },
+      {
+        src: "/photos/gallery/wanda-and-esther.webp",
+        alt: "Wanda and Esther outdoors in traditional dress, one holding a red hand fan",
+        caption: "Wanda and Esther",
+      },
+      {
+        src: "/photos/gallery/wanda-and-excel.webp",
+        alt: "Wanda and Excel standing together outdoors",
+        caption: "Wanda and Excel",
+      },
+      {
+        src: "/photos/gallery/me-and-odunayo.webp",
+        alt: "A close-up selfie of Odunayo and me, with a pink heart sticker",
+        caption: "The love of my life",
+      },
+      {
+        src: "/photos/gallery/wanda-and-zoe.webp",
+        alt: "Wanda and Zoe outdoors in traditional dress",
+        caption: "Wanda and Zoe",
+      },
+      {
+        src: "/photos/gallery/odunayo-and-friends.webp",
+        alt: "Odunayo with two friends in traditional dress outside a building",
+        caption: "Odunayo and friends",
+      },
+      {
+        src: "/photos/gallery/fraaa-mood.webp",
+        alt: "Odunayo posing on a path outside a row of rooms",
+        caption: "Fraaa mood",
+      },
     ] as Photo[],
   },
 
@@ -116,19 +155,6 @@ export const content = {
       { src: "/videos/clip-03.mp4", poster: "/photos/clip-03-poster.webp", posterAlt: "[ALT TEXT CLIP 3]", title: "[CLIP TITLE 3]" },
       { src: "/videos/clip-04.mp4", poster: "/photos/clip-04-poster.webp", posterAlt: "[ALT TEXT CLIP 4]", title: "[CLIP TITLE 4]" },
     ] as Clip[],
-  },
-
-  voices: {
-    kicker: "Voices",
-    title: "Voice notes",
-    intro: "[OPTIONAL INTRO LINE FOR THE VOICE NOTES]",
-    upNextLabel: "Up next",
-    items: [
-      { name: "[FRIEND NAME 1]", photo: "/photos/friend-01.webp", photoAlt: "[FRIEND NAME 1]", src: "/voices/voice-01.m4a" },
-      { name: "[FRIEND NAME 2]", photo: "/photos/friend-02.webp", photoAlt: "[FRIEND NAME 2]", src: "/voices/voice-02.m4a" },
-      { name: "[FRIEND NAME 3]", photo: "/photos/friend-03.webp", photoAlt: "[FRIEND NAME 3]", src: "/voices/voice-03.m4a" },
-      { name: "[FRIEND NAME 4]", photo: "/photos/friend-04.webp", photoAlt: "[FRIEND NAME 4]", src: "/voices/voice-04.m4a" },
-    ] as VoiceNote[],
   },
 
   friends: {
@@ -174,9 +200,8 @@ export const content = {
     kicker: "Last page",
     title: "Final surprise",
     lockedTitle: "Sealed for now",
-    lockedIntro: "This page opens once you have done two things.",
+    lockedIntro: "This page opens once you have watched my video.",
     stepVideo: "Watch my video",
-    stepVoice: "Play at least one voice note",
     goLabel: "Go",
     skipLabel: "Skip to the surprise",
     holdLabel: "Press and hold the seal to open",
@@ -197,11 +222,10 @@ export const content = {
     readAgainLabel: "Read it again",
   },
 
-  /** Bottom navigation labels. Keep them short: seven tabs share a phone-width bar. The Video tab also covers the clips. */
+  /** Bottom navigation labels. Keep them short: six tabs share a phone-width bar. The Video tab also covers the clips. */
   nav: {
     video: "Video",
     gallery: "Photos",
-    voices: "Voices",
     friends: "Friends",
     playlist: "Songs",
     reasons: "Reasons",

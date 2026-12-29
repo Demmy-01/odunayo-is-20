@@ -3,7 +3,6 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 export interface Progress {
   unlocked: boolean;
   videoPlayed: boolean;
-  voicesPlayed: string[];
   surpriseSkipped: boolean;
 }
 
@@ -12,7 +11,6 @@ const STORAGE_KEY = "odunayo-20:progress:v1";
 const initial: Progress = {
   unlocked: false,
   videoPlayed: false,
-  voicesPlayed: [],
   surpriseSkipped: false,
 };
 
@@ -26,9 +24,6 @@ function readStored(): Progress {
     return {
       unlocked: parsed.unlocked === true,
       videoPlayed: parsed.videoPlayed === true,
-      voicesPlayed: Array.isArray(parsed.voicesPlayed)
-        ? parsed.voicesPlayed.filter((v): v is string => typeof v === "string")
-        : [],
       surpriseSkipped: parsed.surpriseSkipped === true,
     };
   } catch {
@@ -47,7 +42,6 @@ function writeStored(value: Progress) {
 interface ProgressApi {
   progress: Progress;
   update: (patch: Partial<Progress> | ((p: Progress) => Partial<Progress>)) => void;
-  markVoicePlayed: (id: string) => void;
   surpriseReady: boolean;
 }
 
@@ -64,21 +58,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const markVoicePlayed = useCallback(
-    (id: string) =>
-      update((p) => (p.voicesPlayed.includes(id) ? {} : { voicesPlayed: [...p.voicesPlayed, id] })),
-    [update],
-  );
-
   const value = useMemo<ProgressApi>(
     () => ({
       progress,
       update,
-      markVoicePlayed,
-      surpriseReady:
-        progress.surpriseSkipped || (progress.videoPlayed && progress.voicesPlayed.length > 0),
+      surpriseReady: progress.surpriseSkipped || progress.videoPlayed,
     }),
-    [progress, update, markVoicePlayed],
+    [progress, update],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

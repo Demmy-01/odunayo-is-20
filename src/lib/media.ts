@@ -1,5 +1,5 @@
 /**
- * Only one video or voice note plays at a time.
+ * Only one video or audio clip plays at a time.
  * "play" events do not bubble, so listen in the capture phase on the document
  * and pause every other media element on the page.
  */
@@ -21,11 +21,6 @@ export function pauseAllMedia() {
   });
 }
 
-export function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-  const s = Math.floor(seconds);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-}
 
 export function isPlaceholder(text: string): boolean {
   return /^\s*\[.*\]\s*$/.test(text);

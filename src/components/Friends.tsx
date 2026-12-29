@@ -3,7 +3,6 @@ import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
 import { content } from "../content";
 import type { FriendMessage } from "../messages";
-import { useProgress } from "../lib/progress";
 import { useDialog } from "../lib/useDialog";
 import { SectionHeader } from "./SectionHeader";
 
@@ -259,7 +258,6 @@ export function Friends({ page }: { page: number }) {
   const [reading, setReading] = useState<number | null>(null);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const { markVoicePlayed } = useProgress();
 
   const goTo = useCallback(
     (i: number) => {
@@ -306,8 +304,6 @@ export function Friends({ page }: { page: number }) {
         onPlay={(e) => {
           const i = Number(e.currentTarget.dataset.index);
           setPlayingIndex(i);
-          const src = friends[i]?.voiceNote;
-          if (src) markVoicePlayed(src);
         }}
         onPause={() => setPlayingIndex(null)}
         onEnded={() => setPlayingIndex(null)}

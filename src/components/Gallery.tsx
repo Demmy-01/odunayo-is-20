@@ -6,19 +6,21 @@ import { Lightbox } from "./Lightbox";
 import { SectionHeader } from "./SectionHeader";
 
 /**
- * The automatic layout repeats every nine photos. Each slot has a phone layout (6 columns)
- * and a desktop spread (12 columns) planned so rows pair up without big gaps.
+ * The automatic layout repeats every ten photos and is built for portrait (phone) photos.
+ * Each slot has a phone layout (6 columns) and a desktop spread (12 columns) planned so rows
+ * pair up without big gaps. For a landscape photo, set shape: "wide" on it in content.ts.
  */
 const PATTERN: { box: string; ratio: string }[] = [
   { box: "col-span-6 md:col-span-7", ratio: "aspect-[4/5]" },
   { box: "col-span-3 md:col-span-5 md:mt-24", ratio: "aspect-[3/4]" },
   { box: "col-span-3 mt-16 md:col-span-4 md:col-start-2 md:mt-0", ratio: "aspect-[3/4]" },
-  { box: "col-span-6 md:col-span-7 md:self-end", ratio: "aspect-[3/2]" },
-  { box: "col-span-5 col-start-2 md:col-span-6 md:col-start-1", ratio: "aspect-[4/5]" },
-  { box: "col-span-3 md:col-span-5 md:col-start-8 md:mt-32", ratio: "aspect-[3/4]" },
-  { box: "col-span-3 mt-16 md:col-span-5 md:col-start-2 md:mt-0", ratio: "aspect-[3/4]" },
-  { box: "col-span-5 md:col-span-5 md:col-start-8 md:mt-24", ratio: "aspect-[4/5]" },
-  { box: "col-span-6 md:col-span-12", ratio: "aspect-[3/2] md:aspect-[16/7]" },
+  { box: "col-span-5 col-start-2 md:col-span-6 md:col-start-7 md:mt-16", ratio: "aspect-[4/5]" },
+  { box: "col-span-3 md:col-span-5 md:col-start-1", ratio: "aspect-[3/4]" },
+  { box: "col-span-3 mt-16 md:col-span-5 md:col-start-8 md:mt-32", ratio: "aspect-[3/4]" },
+  { box: "col-span-5 md:col-span-6 md:col-start-4", ratio: "aspect-[4/5]" },
+  { box: "col-span-3 md:col-span-5 md:col-start-1", ratio: "aspect-[3/4]" },
+  { box: "col-span-3 mt-16 md:col-span-5 md:col-start-8 md:mt-24", ratio: "aspect-[3/4]" },
+  { box: "col-span-6 md:col-span-7 md:col-start-6", ratio: "aspect-[4/5]" },
 ];
 
 /** Used when a photo sets its own shape in content.ts. */
@@ -77,6 +79,7 @@ export function Gallery({ page }: { page: number }) {
                     src={photo.src}
                     alt={photo.alt}
                     placeholder={`[PHOTO ${i + 1}]`}
+                    style={photo.focus ? { objectPosition: photo.focus } : undefined}
                     className={`${cls.ratio} h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]`}
                   />
                 </button>

@@ -27,10 +27,10 @@ export function Cover({ onOpen }: { onOpen: () => void }) {
 
       <div className="pt-safe px-5 sm:px-10">
         <div className="flex items-center justify-between border-b border-cream/40 py-4 label">
-          <span className="truncate pr-4">{site.magazineName}</span>
+          <span className="truncate pr-4">{site.magazineName || site.dateLine}</span>
           <span className="tabular shrink-0">{pageLabel(1)}</span>
         </div>
-        <p className="mt-3 label text-cream/90">{site.dateLine}</p>
+        {site.magazineName && <p className="mt-3 label text-cream/90">{site.dateLine}</p>}
       </div>
 
       <div className="mt-auto px-5 pb-safe sm:px-10">
