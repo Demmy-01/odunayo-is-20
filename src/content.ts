@@ -35,7 +35,7 @@ export interface Clip {
 }
 
 export interface RandomVideo {
-  /** Path to the video, for example "/videos/random-01.mp4". MP4 (H.264) plays on every phone. */
+  /** Path to the video, for example "/videos/random/my-clip.mp4". MP4 or MOV in H.264 plays on every phone. */
   src: string;
   /** Optional. Leave "" and the card shows the video's first frame. */
   poster: string;
@@ -231,11 +231,35 @@ export const content = {
     restartLabel: "Start again",
     playLabel: "Play",
     pauseLabel: "Pause",
-    /** A deck of video cards she swipes through. Any number of items works. */
+    /**
+     * A deck of video cards she swipes through, in this order. Any number of items works.
+     * The files live in public/videos/random. (The duplicate "...E83A(1).mov" is left out.)
+     */
     items: [
-      { src: "/videos/random-01.mp4", poster: "", caption: "" },
-      { src: "/videos/random-02.mp4", poster: "", caption: "" },
-      { src: "/videos/random-03.mp4", poster: "", caption: "" },
+      { src: "/videos/random/030A3988-AB8F-4792-B3EA-2AD8CF6E8429.mov", poster: "", caption: "" },
+      { src: "/videos/random/1E581DAB-21C1-4C08-917B-C80DE8CA4FA6.mp4", poster: "", caption: "" },
+      { src: "/videos/random/2162299E-75D4-41C1-846E-583A3B673218.mp4", poster: "", caption: "" },
+      { src: "/videos/random/2457BB7B-BDA9-42AC-BF98-06218D9F9999.mov", poster: "", caption: "" },
+      { src: "/videos/random/26DC39B9-8CC0-4200-B0B8-37AFE80E36F2.mp4", poster: "", caption: "" },
+      { src: "/videos/random/34BF0E5F-7036-442C-983B-F05626CDC016.mov", poster: "", caption: "" },
+      { src: "/videos/random/3DE539EA-0E1E-4C3B-8C31-4A433E771D0F.mp4", poster: "", caption: "" },
+      { src: "/videos/random/45888FC8-81C9-4962-BF47-782D0A0BDB13.mov", poster: "", caption: "" },
+      { src: "/videos/random/479F55AD-15C9-4DB3-B6F5-D35D2E4F58D4.mov", poster: "", caption: "" },
+      { src: "/videos/random/51A8D328-3281-4E3C-9E74-DD06DD7F67C6.mp4", poster: "", caption: "" },
+      { src: "/videos/random/56A06083-35AD-4E14-840C-3B1B21A3BB5B.mp4", poster: "", caption: "" },
+      { src: "/videos/random/56D3FC7A-7503-4739-A250-03BA7FCE17E6.mov", poster: "", caption: "" },
+      { src: "/videos/random/5919B183-E236-46ED-89C0-B7F896BC94C3.mov", poster: "", caption: "" },
+      { src: "/videos/random/6CC324C1-73FF-40AA-96F4-FAC920B1E633.mov", poster: "", caption: "" },
+      { src: "/videos/random/74978660-2E4A-49C6-A414-90F10363A83F.mov", poster: "", caption: "" },
+      { src: "/videos/random/7566718d-c048-4224-87f6-f4d8ca48b2ac.mp4", poster: "", caption: "" },
+      { src: "/videos/random/A74E2675-9D72-43E1-9E0B-9218A4116D5C.mov", poster: "", caption: "" },
+      { src: "/videos/random/B241A7EF-F56A-4B4A-9A23-CF078764C31F.mp4", poster: "", caption: "" },
+      { src: "/videos/random/B35CE6D0-CE81-4152-862B-C57F5302E83A.mov", poster: "", caption: "" },
+      { src: "/videos/random/B5041BE4-CECB-4EA6-8AA5-1518C20BCCC4.mov", poster: "", caption: "" },
+      { src: "/videos/random/BAB05A03-E5C3-4085-8A8B-9D000D723B24.mp4", poster: "", caption: "" },
+      { src: "/videos/random/C044BA45-385A-4008-BBD6-22172B307C0D.mov", poster: "", caption: "" },
+      { src: "/videos/random/CE8AB1A3-301F-45A6-95F7-E0ED2D05650D.mp4", poster: "", caption: "" },
+      { src: "/videos/random/FD17A99C-A4FB-48E5-B69D-DB733AF05547.mp4", poster: "", caption: "" },
     ] as RandomVideo[],
   },
 
