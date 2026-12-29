@@ -10,7 +10,7 @@ export function Cover({ onOpen }: { onOpen: () => void }) {
     <section
       id="cover"
       aria-labelledby="cover-title"
-      className="on-dark relative isolate flex h-screen-d min-h-[560px] flex-col overflow-hidden bg-ink text-cream"
+      className="on-dark relative isolate flex h-screen-d min-h-[560px] flex-col overflow-hidden bg-ink text-cream lg:bg-deep"
     >
       <Img
         src={cover.image}
@@ -19,10 +19,11 @@ export function Cover({ onOpen }: { onOpen: () => void }) {
         tone="dark"
         loading="eager"
         fetchPriority="high"
-        className="absolute inset-0 -z-20 h-full w-full object-cover"
+        style={{ objectPosition: cover.imageFocus }}
+        className="absolute inset-0 -z-20 h-full w-full object-cover lg:left-auto lg:w-[50%]"
       />
-      {/* Flat, even scrim so the type stays readable on any photo. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/35" />
+      {/* Flat, even scrim so the type stays readable on any photo. On wide screens the photo becomes a portrait panel on the right. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/35 lg:left-auto lg:w-[50%] lg:bg-ink/10" />
 
       <div className="pt-safe px-5 sm:px-10">
         <div className="flex items-center justify-between border-b border-cream/40 py-4 label">
@@ -35,7 +36,7 @@ export function Cover({ onOpen }: { onOpen: () => void }) {
       <div className="mt-auto px-5 pb-safe sm:px-10">
         <motion.h1
           id="cover-title"
-          className="font-display -ml-[0.04em] text-[clamp(4rem,21vw,15rem)] leading-[0.82]"
+          className="font-display -ml-[0.04em] text-[clamp(4rem,21vw,15rem)] leading-[0.82] lg:text-[clamp(8rem,13vw,13rem)]"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}

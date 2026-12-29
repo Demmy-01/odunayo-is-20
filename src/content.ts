@@ -69,7 +69,9 @@ export const content = {
 
   cover: {
     image: "/photos/cover.webp",
-    imageAlt: "[ALT TEXT FOR COVER PHOTO: describe the photo]",
+    imageAlt: "Odunayo as a little girl, with beaded braids, resting her chin on her hand",
+    /** Which part of the photo stays in view when the screen crops it: "horizontal vertical". */
+    imageFocus: "45% 38%",
     name: "Odunayo",
     line: "She is twenty",
     openLabel: "Open",
