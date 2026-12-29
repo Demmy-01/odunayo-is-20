@@ -154,13 +154,25 @@ export const content = {
         caption: "Wanda and Nifemi",
         focus: "50% 40%",
       },
+      {
+        src: "/photos/gallery/hardworking-odunayo.webp",
+        alt: "Odunayo cutting a yellow ribbon, seen on a video call",
+        caption: "Hardworking Odunayo",
+        focus: "50% 32%",
+      },
+      {
+        src: "/photos/gallery/obsessed-babe.webp",
+        alt: "Odunayo pulling a face on a video call",
+        caption: "Obsessed babe",
+        focus: "50% 48%",
+      },
     ] as Photo[],
   },
 
   clips: {
     kicker: "Moving pictures",
     title: "Videos",
-    intro: "[OPTIONAL INTRO LINE FOR THE CLIPS]",
+    intro: "",
     items: [
       {
         src: "/videos/Message from excel.mp4",

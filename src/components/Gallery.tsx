@@ -25,6 +25,10 @@ const PATTERN: { box: string; ratio: string }[] = [
   { box: "col-span-3 mt-16 md:col-span-5 md:col-start-8 md:mt-24", ratio: "aspect-[3/4]" },
 ];
 
+/** On phones, slots 1, 4, 7 and 10 start a side-by-side pair. If one of them is the last photo it would sit alone, so it gets a wider frame. */
+const PHONE_PAIR_STARTS = new Set([1, 4, 7, 10]);
+const LONE_LAST = { box: "col-span-5 col-start-2 md:col-span-5 md:col-start-auto md:mt-24", ratio: "aspect-[4/5]" };
+
 /** Used when a photo sets its own shape in content.ts. */
 function classesForShape(shape: PhotoShape, secondHalf: boolean) {
   switch (shape) {
@@ -51,7 +55,9 @@ export function Gallery({ page }: { page: number }) {
   let halfRun = 0;
   const items = g.photos.map((photo, i) => {
     halfRun = photo.shape === "half" ? halfRun + 1 : 0;
-    const cls = photo.shape ? classesForShape(photo.shape, halfRun % 2 === 0) : PATTERN[i % PATTERN.length];
+    const slot = i % PATTERN.length;
+    const loneLast = i === g.photos.length - 1 && PHONE_PAIR_STARTS.has(slot);
+    const cls = photo.shape ? classesForShape(photo.shape, halfRun % 2 === 0) : loneLast ? LONE_LAST : PATTERN[slot];
     return { photo, i, cls };
   });
 
