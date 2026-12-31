@@ -1,80 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Check, Lock, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { content } from "../content";
-import { useProgress } from "../lib/progress";
-import { scrollToSection } from "../lib/scroll";
 import { Img } from "./Img";
 import { SectionHeader } from "./SectionHeader";
 
 const HOLD_MS = 2000;
 const RING_R = 46;
 const RING_C = 2 * Math.PI * RING_R;
-
-function LockedPanel() {
-  const s = content.surprise;
-  const { progress, update } = useProgress();
-  const steps = [
-    { done: progress.videoPlayed, label: s.stepVideo, target: "video" },
-  ];
-  const doneCount = steps.filter((x) => x.done).length;
-
-  return (
-    <div className="mx-auto max-w-[560px]">
-      <div className="flex items-center gap-3 text-burgundy">
-        <Lock aria-hidden="true" size={22} strokeWidth={1.5} />
-        <p className="font-display text-3xl">{s.lockedTitle}</p>
-      </div>
-      <p className="mt-3 text-lg text-ink/80">{s.lockedIntro}</p>
-
-      <div className="mt-8 flex items-center gap-4" aria-hidden="true">
-        <div className="flex h-1.5 flex-1 bg-ink/15">
-          <div className="h-full bg-burgundy transition-[width] duration-300" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
-        </div>
-        <span className="label tabular text-ink/70">
-          {doneCount} / {steps.length}
-        </span>
-      </div>
-
-      <ol className="mt-6 border-t border-ink">
-        {steps.map((step, i) => (
-          <li key={step.target} className="flex items-center gap-4 border-b border-rule py-4">
-            <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center border ${
-                step.done ? "border-burgundy bg-burgundy text-cream" : "border-ink/40 text-ink/70"
-              }`}
-              aria-hidden="true"
-            >
-              {step.done ? <Check size={18} strokeWidth={2} /> : <span className="font-display text-lg">{i + 1}</span>}
-            </span>
-            <span className="flex-1 text-base">
-              {step.label}
-              <span className="sr-only">{step.done ? " (done)" : " (not done yet)"}</span>
-            </span>
-            {!step.done && (
-              <button
-                type="button"
-                onClick={() => scrollToSection(step.target)}
-                className="flex min-h-11 items-center gap-1 px-2 text-base font-semibold text-burgundy underline decoration-1 underline-offset-4"
-              >
-                {s.goLabel}
-                <ArrowRight aria-hidden="true" size={16} />
-              </button>
-            )}
-          </li>
-        ))}
-      </ol>
-
-      <button
-        type="button"
-        onClick={() => update({ surpriseSkipped: true })}
-        className="mt-8 min-h-12 border border-ink px-5 text-base font-semibold transition-colors duration-150 hover:bg-ink hover:text-cream"
-      >
-        {s.skipLabel}
-      </button>
-    </div>
-  );
-}
 
 function Envelope({ onOpen }: { onOpen: () => void }) {
   const s = content.surprise;
@@ -223,7 +156,7 @@ function Letter({ onReadAgain }: { onReadAgain: () => void }) {
           src={s.closingPhoto}
           alt={s.closingPhotoAlt}
           placeholder="[CLOSING PHOTO]"
-          className="aspect-[4/5] w-full object-cover"
+          className="h-auto w-full object-contain"
         />
         <figcaption className="mt-3 border-t border-rule pt-3 text-base text-ink/80">{s.closingCaption}</figcaption>
       </motion.figure>
@@ -249,7 +182,6 @@ function Letter({ onReadAgain }: { onReadAgain: () => void }) {
 
 export function Surprise({ page }: { page: number }) {
   const s = content.surprise;
-  const { surpriseReady } = useProgress();
   const [opened, setOpened] = useState(false);
   const [readKey, setReadKey] = useState(0);
   const letterTop = useRef<HTMLDivElement>(null);
@@ -260,11 +192,7 @@ export function Surprise({ page }: { page: number }) {
         <SectionHeader page={page} id="surprise-title" kicker={s.kicker} title={s.title} layout="stacked" />
 
         <AnimatePresence mode="wait" initial={false}>
-          {!surpriseReady ? (
-            <motion.div key="locked" exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-              <LockedPanel />
-            </motion.div>
-          ) : !opened ? (
+          {!opened ? (
             <motion.div
               key="envelope"
               initial={{ opacity: 0 }}

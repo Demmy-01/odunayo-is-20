@@ -7,11 +7,9 @@ import { scrollToSection } from "./lib/scroll";
 import { BottomNav, NAV_ITEMS } from "./components/BottomNav";
 import { Passcode } from "./components/Passcode";
 import { Cover } from "./components/Cover";
-import { FeatureVideo } from "./components/FeatureVideo";
 import { Gallery } from "./components/Gallery";
 import { Clips } from "./components/Clips";
 import { Friends } from "./components/Friends";
-import { Playlist } from "./components/Playlist";
 import { RandomVideos } from "./components/RandomVideos";
 import { Surprise } from "./components/Surprise";
 
@@ -57,18 +55,16 @@ function Magazine() {
   return (
     <>
       <a
-        href="#video"
+        href="#gallery"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-cream focus:p-3 focus:text-ink"
       >
         Skip to content
       </a>
       <main className={pastCover ? "pb-[calc(58px+env(safe-area-inset-bottom))]" : ""}>
-        <Cover onOpen={() => scrollToSection("video")} />
-        <FeatureVideo page={next()} />
+        <Cover onOpen={() => scrollToSection("gallery")} />
         <Gallery page={next()} />
         <Clips page={next()} />
         <Friends page={next()} />
-        <Playlist page={next()} />
         <RandomVideos page={next()} />
         <Surprise page={next()} />
         <footer className="border-t border-rule bg-cream px-5 py-10 text-center">

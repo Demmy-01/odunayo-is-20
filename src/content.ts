@@ -5,7 +5,7 @@
  * - File paths point into /public. "/photos/cover.webp" means the file public/photos/cover.webp.
  * - Photos should be WebP. Long edge around 1280px for gallery photos keeps them sharp and light.
  *   Put a .jpg with the same name next to each .webp and older iPhones that cannot show WebP use that instead.
- * - To add or remove gallery photos, clips, songs or random videos, add or delete items
+ * - To add or remove gallery photos, clips or random videos, add or delete items
  *   in the lists below. Every list can be any length.
  * - Optional intro lines: set them to "" to hide them.
  * - Avoid em dashes in your copy to keep the house style.
@@ -43,14 +43,6 @@ export interface RandomVideo {
   caption: string;
 }
 
-export interface Song {
-  title: string;
-  artist: string;
-  why: string;
-  /** A full Spotify or YouTube link, for example https://open.spotify.com/track/... */
-  url: string;
-}
-
 export const content = {
   site: {
     /** Shown in the browser tab. */
@@ -80,18 +72,6 @@ export const content = {
     name: "Odunayo",
     line: "She is twenty",
     openLabel: "Open",
-  },
-
-  video: {
-    kicker: "Video",
-    title: "A video from me",
-    intro: "[OPTIONAL INTRO LINE FOR YOUR VIDEO]",
-    src: "/videos/from-me.mp4",
-    poster: "/photos/video-poster.webp",
-    posterAlt: "[ALT TEXT FOR VIDEO POSTER]",
-    /** "portrait" for a phone video filmed upright, "landscape" for a sideways one. */
-    orientation: "portrait" as "portrait" | "landscape",
-    playLabel: "Play video",
   },
 
   gallery: {
@@ -279,6 +259,12 @@ export const content = {
         posterAlt: "A friend smiling warmly at the camera",
         title: "Message from a friend",
       },
+      {
+        src: "/videos/Your love.mp4",
+        poster: "/photos/clips/message-from-your-love.webp",
+        posterAlt: "Smiling warmly at the camera in a black t-shirt",
+        title: "Message from your love",
+      },
     ] as Clip[],
   },
 
@@ -291,20 +277,6 @@ export const content = {
     pauseLabel: "Pause voice note",
     /** The messages themselves come from src/messages.ts. */
     messages: friendMessages,
-  },
-
-  playlist: {
-    kicker: "Side A",
-    title: "Our playlist",
-    intro: "[OPTIONAL INTRO LINE FOR THE PLAYLIST]",
-    songs: [
-      { title: "[SONG TITLE 1]", artist: "[ARTIST 1]", why: "[WHY IT MATTERS 1]", url: "" },
-      { title: "[SONG TITLE 2]", artist: "[ARTIST 2]", why: "[WHY IT MATTERS 2]", url: "" },
-      { title: "[SONG TITLE 3]", artist: "[ARTIST 3]", why: "[WHY IT MATTERS 3]", url: "" },
-      { title: "[SONG TITLE 4]", artist: "[ARTIST 4]", why: "[WHY IT MATTERS 4]", url: "" },
-      { title: "[SONG TITLE 5]", artist: "[ARTIST 5]", why: "[WHY IT MATTERS 5]", url: "" },
-      { title: "[SONG TITLE 6]", artist: "[ARTIST 6]", why: "[WHY IT MATTERS 6]", url: "" },
-    ] as Song[],
   },
 
   randomVideos: {
@@ -363,26 +335,26 @@ export const content = {
     holdingLabel: "Keep holding",
     /** Your message. Each item appears as its own line, one after another. */
     message: [
-      "[MESSAGE LINE 1]",
-      "[MESSAGE LINE 2]",
-      "[MESSAGE LINE 3]",
-      "[MESSAGE LINE 4]",
-      "[MESSAGE LINE 5]",
-      "[MESSAGE LINE 6]",
+      "Dear Odunayo,",
+      "Twenty years ago, the world received someone truly special.",
+      "Today, we celebrate the beautiful person you’ve become.",
+      "May life be kind to you, and may happiness always find you.",
+      "May every silent prayer in your heart become a testimony.",
+      "Thank you for being you and for making life more beautiful.",
+      "Welcome to your twenties. Go and make magic happen!",
     ],
-    signOff: "[SIGN-OFF, FOR EXAMPLE YOUR NAME]",
-    closingPhoto: "/photos/closing.webp",
-    closingPhotoAlt: "[ALT TEXT FOR CLOSING PHOTO]",
-    closingCaption: "[CLOSING PHOTO CAPTION]",
+    signOff: "With love, Oluwademilade Olawale",
+    closingPhoto: "/photos/demmy and wanda.jpeg",
+    closingPhotoAlt: "Black and white photo of Demmy and Odunayo smiling closely together",
+    closingCaption: "I love you",
     readAgainLabel: "Read it again",
   },
 
-  /** Bottom navigation labels. Keep them short: six tabs share a phone-width bar. The Video tab also covers the clips. */
+  /** Bottom navigation labels. Keep them short: five tabs share a phone-width bar. */
   nav: {
-    video: "Video",
     gallery: "Photos",
+    video: "Videos",
     friends: "Friends",
-    playlist: "Songs",
     random: "Random",
     surprise: "Surprise",
   },

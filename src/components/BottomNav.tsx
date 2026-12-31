@@ -1,22 +1,18 @@
 import { motion } from "motion/react";
-import { Gift, Images, Shuffle, Lock, Mail, Music, SquarePlay, type LucideIcon } from "lucide-react";
+import { Gift, Images, Shuffle, Mail, SquarePlay, type LucideIcon } from "lucide-react";
 import { content } from "../content";
-import { useProgress } from "../lib/progress";
 import { scrollToSection } from "../lib/scroll";
 
 /** Sections the nav can point to. "covers" lists extra sections that light up the same tab. */
 export const NAV_ITEMS: { id: string; label: string; icon: LucideIcon; covers?: string[] }[] = [
-  { id: "video", label: content.nav.video, icon: SquarePlay, covers: ["clips"] },
   { id: "gallery", label: content.nav.gallery, icon: Images },
+  { id: "clips", label: content.nav.video, icon: SquarePlay },
   { id: "friends", label: content.nav.friends, icon: Mail },
-  { id: "playlist", label: content.nav.playlist, icon: Music },
   { id: "random", label: content.nav.random, icon: Shuffle },
   { id: "surprise", label: content.nav.surprise, icon: Gift },
 ];
 
 export function BottomNav({ active }: { active: string | null }) {
-  const { surpriseReady } = useProgress();
-
   return (
     <motion.nav
       aria-label="Sections"
@@ -26,10 +22,9 @@ export function BottomNav({ active }: { active: string | null }) {
       exit={{ y: "100%" }}
       transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
     >
-      <ul className="mx-auto grid max-w-[640px] grid-cols-6">
+      <ul className="mx-auto grid max-w-[640px] grid-cols-5">
         {NAV_ITEMS.map(({ id, label, icon: Icon, covers }) => {
           const isActive = active === id || (!!active && !!covers?.includes(active));
-          const ShownIcon = id === "surprise" && !surpriseReady ? Lock : Icon;
           return (
             <li key={id} className="min-w-0">
               <a
@@ -47,7 +42,7 @@ export function BottomNav({ active }: { active: string | null }) {
                   aria-hidden="true"
                   className={`absolute inset-x-3 top-0 h-[2px] ${isActive ? "bg-burgundy" : "bg-transparent"}`}
                 />
-                <ShownIcon aria-hidden="true" size={20} strokeWidth={isActive ? 2 : 1.5} />
+                <Icon aria-hidden="true" size={20} strokeWidth={isActive ? 2 : 1.5} />
                 <span className="max-w-full truncate text-[11px] leading-none font-semibold">{label}</span>
               </a>
             </li>
